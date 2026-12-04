@@ -1104,12 +1104,16 @@
         // Le pied est au bout de la page : on le fait entrer dès qu'il pointe,
         // sinon sa dernière ligne restait invisible quand on était déjà en bas
         // (le seuil « top 92% » n'est jamais atteint au maximum de défilement).
+        // Le pied reste visible même si le ScrollTrigger ne se déclenche pas
+        // (bas de page déjà atteint, content-visibility, chargement tardif) :
+        // on ne masque qu'au moment où l'animation démarre réellement.
         gsap.utils.toArray(".cs-foot-top, .cs-foot-bottom").forEach(function (el) {
           gsap.from(el, {
             autoAlpha: 0,
             y: 20,
             duration: 0.7,
             ease: "power2.out",
+            immediateRender: false,
             scrollTrigger: { trigger: el, start: "top bottom", once: true }
           });
         });
